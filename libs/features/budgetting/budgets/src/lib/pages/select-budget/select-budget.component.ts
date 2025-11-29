@@ -36,21 +36,21 @@ import { CreateBudgetModalComponent } from '../../components/create-budget-modal
 })
 /** List of all active budgets on the system. */
 export class SelectBudgetPageComponent implements OnInit {
-  private orgBudgetsStore = inject(OrgBudgetsStore);
-  private budgetsStore = inject(BudgetsStore);
-  private dialog = inject(MatDialog);
-  private logger = inject(Logger);
-  private budgets = inject(BudgetsStore);
+  private _orgBudgetsStore = inject(OrgBudgetsStore);
+  private _budgetsStore = inject(BudgetsStore);
+  private _dialog = inject(MatDialog);
+  private _logger = inject(Logger);
+  private _budgets = inject(BudgetsStore);
   
   filterValue = signal('');
 
   showFilter = signal(false);
 
   /** Overview which contains all budgets of an organisation */
-  overview = toSignal(this.orgBudgetsStore.get(), {
+  overview = toSignal(this._orgBudgetsStore.get(), {
     initialValue: {} as OrgBudgetsOverview,
   });
-  sharedBudgets = toSignal(this.budgetsStore.get(), {
+  sharedBudgets = toSignal(this._budgetsStore.get(), {
     initialValue: [],
   });
 
@@ -92,8 +92,8 @@ export class SelectBudgetPageComponent implements OnInit {
   constructor() {
     // Effect automatically runs when dependencies change
     effect(() => {
-      const budgets = this.allBudgets();
-      this.logger.log(() => `Loaded ${budgets.budgets.length} budgets`);
+      const _budgets = this.allBudgets();
+      this._logger.log(() => `Loaded ${_budgets.budgets.length} budgets`);
     });
   }
 
@@ -113,7 +113,7 @@ export class SelectBudgetPageComponent implements OnInit {
   }
 
   openDialog(parent: Budget | false): void {
-    const dialog = this.dialog.open(CreateBudgetModalComponent, {
+    const dialog = this._dialog.open(CreateBudgetModalComponent, {
       height: 'fit-content',
       width: '600px',
       data: parent != null ? parent : false,
@@ -143,9 +143,9 @@ export class SelectBudgetPageComponent implements OnInit {
 
     (<any>record).updating = true;
     // Fire update
-    this.budgets.update(toSave).subscribe(() => {
+    this._budgets.update(toSave).subscribe(() => {
       (<any>record).updating = false;
-      this.logger.log(
+      this._logger.log(
         () =>
           `Updated Budget with id ${toSave.id}. Set as an active budget for this org.`
       );
