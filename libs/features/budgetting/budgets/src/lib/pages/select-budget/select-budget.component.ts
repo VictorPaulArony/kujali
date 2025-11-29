@@ -5,6 +5,7 @@ import {
   effect,
   signal,
   computed,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -33,6 +34,7 @@ import { CreateBudgetModalComponent } from '../../components/create-budget-modal
     './select-budget.component.scss',
     '../../components/budget-view-styles.scss',
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 /** List of all active budgets on the system. */
 export class SelectBudgetPageComponent implements OnInit {
@@ -41,7 +43,7 @@ export class SelectBudgetPageComponent implements OnInit {
   private _dialog = inject(MatDialog);
   private _logger = inject(Logger);
   private _budgets = inject(BudgetsStore);
-  
+
   filterValue = signal('');
 
   showFilter = signal(false);
@@ -76,16 +78,16 @@ export class SelectBudgetPageComponent implements OnInit {
   filteredBudgets = computed(() => {
     const budgets = this.allBudgets();
     const filter = this.filterValue().toLowerCase();
-    
+
     if (!filter) return budgets;
-    
+
     return {
-      overview: budgets.overview.filter((b: any) => 
+      overview: budgets.overview.filter((b: any) =>
         b.name?.toLowerCase().includes(filter)
       ),
-      budgets: budgets.budgets.filter((b: any) => 
+      budgets: budgets.budgets.filter((b: any) =>
         b.name?.toLowerCase().includes(filter)
-      )
+      ),
     };
   });
 
